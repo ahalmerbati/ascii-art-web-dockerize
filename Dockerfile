@@ -10,4 +10,4 @@ LABEL maintainer="Jbader & ahalmerbati"
 LABEL description="ASCII Art Web, Dockerized"
 LABEL version="1.0"
 
-CMD ["./app"] 
+CMD ["./app"]
