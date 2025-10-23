@@ -6,8 +6,10 @@ COPY . .
 
 RUN go build -o app
 
-LABEL maintainer="Jbader & ahalmerbati"
+LABEL maintainer="jbader & ahalmerbati"
 LABEL description="ASCII Art Web, Dockerized"
 LABEL version="1.0"
+
+EXPOSE 8080
 
 CMD ["./app"]
