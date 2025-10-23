@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Method Not Allowed - Text to ASCII Art</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/error.css">
+</head>
+<body>
+    <div class="error-container">
+        <h1 class="error-header">Error {{.StatusCode}}<span class="error-status-text">405 = {{.StatusText}}</span></h1>
+
+        <div class="gif">
+            <img src="/static/images/405.gif" alt="Error 405 Animation" class="error-gif">
+        </div>
+
+        <nav id="navigation">
+            <a href="/">Go Back Home</a>
+        </nav>
+    </div>    
+</body>
+</html>

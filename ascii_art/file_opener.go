@@ -1,4 +1,4 @@
-package back_end 
+package ascii_art
 
 import (
 	"bufio"

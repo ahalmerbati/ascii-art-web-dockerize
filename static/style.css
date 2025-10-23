@@ -1,0 +1,56 @@
+@font-face {
+    font-family: 'Minecraftia';
+    src: url('./fonts/Minecraftia-Regular.ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* The body which includes everything in the page */
+body {
+    background-image: url('./images/body_background.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #e9e9f1;
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 20px 10px;
+}
+
+/* The CSS for the flexbox (named the container) of the page*/
+.container {
+    background-color: #C4C4C4;
+    width: 100%;
+    max-width: 900px;
+    padding-bottom: 30px;
+    border-radius: 0;
+    border: 4px solid #9A9A9A;
+    box-shadow: 8px 8px 0 0 #5D5D5D;
+    text-align: center;
+    margin: 0;
+}
+
+h1 {
+    font-family: 'Minecraftia', monospace;
+    font-size: 40px;
+    color: black;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    text-shadow: 3px 2px rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        margin: 0;
+        box-shadow: none; 
+        border: none;
+        max-width: none;
+    }
+}

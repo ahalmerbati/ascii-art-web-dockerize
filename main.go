@@ -1,7 +1,8 @@
 package main
 
 import (
-	"ascii-art-web/back_end"
+	"ascii-art-web-stylize/ascii_art"
+	"ascii-art-web-stylize/server"
 	"log"
 	"os"
 )
@@ -13,13 +14,13 @@ func main() {
 		log.Fatal("Command line arguments are not supported. Please run the program without any arguments.")
 	}
 
-	filesEdited := back_end.CheckBannersIntegrity()
+	filesEdited := ascii_art.CheckBannersIntegrity()
 
 	if filesEdited {
 		log.Fatal("The files were edited")
 	}
-	
-	err := back_end.StartServer()
+
+	err := server.StartServer()
 	if err != nil {
 		log.Fatalf("Failed to start server: %v", err)
 	}

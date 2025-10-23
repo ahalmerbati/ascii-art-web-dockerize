@@ -1,84 +1,72 @@
-/* The body which includes everything in the page */
-body {
-    background-color: #e9e9f1;
-    min-height: 85vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* The CSS for the flexbox (named the container) of the page*/
-.container {
-    background-color: rgb(175, 226, 255);
-    width: 50%;
-    padding-bottom: 30px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgb(27, 156, 231);
-    text-align: center;
-    
-}
-
-/* The CSS for the headers of the container which includes all h1s and h3s within the container*/
+/* The extra CSS for the header of the container*/
 h1 {
-    font-family: monospace;
-    font-size: 50px;
-    color: blueviolet;
-    margin-bottom: 5px;
-}
-
-h3 {
-    font-family:monospace;
-    margin-top: 5px;
-    font-size: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    text-align: center;
+    font-size: 2.5em;
 }
 
 @keyframes flow-bounce {
-    0% { transform: translateX(0); }
-    50% { transform: translateX(4px); }
-    100% { transform: translateX(0); }
+    0% { transform: translate(0, -5px); }
+    50% { transform: translate(4px, -5px); }
+    100% { transform: translate(0, -5px); }
 }
 
 .animated-arrow {
+    text-shadow: none;
     display: inline-block;
     margin: 0px 12px;
-    color: rgb(251, 92, 92);
+    vertical-align: middle;
+    color: #FF6347;
+    animation: flow-bounce 1.5s infinite ease-in-out;
+    font-size: 30px;
+    white-space: nowrap;
+}
+
+.arrow-dashes {
+    text-shadow: none;
+    display: inline-block;
+    vertical-align: middle;
+    color: #FF6347;
+    font-size: 30px;
+    white-space: nowrap;
+    position: relative;
+    top: -2px;
+    margin-left: 12px;
+    margin-right: -12px;
     animation: flow-bounce 1.5s infinite ease-in-out;
 }
 
 /* The CSS for the instructions part of the container including the header and the content itself*/
 .instructions {
-    background-color: rgb(190, 238, 249);
-    padding: 10px 20px;
-    margin: 0 10% 20px 10%;
-    border-radius: 8px;
-    border: 1px solid rgb(27, 156, 231);
+    background-color: #F7E5B5;
+    padding: 15px 20px;
+    margin: 0 3% 20px 3%;
+    border-radius: 4px;
+    border: 2px solid #7E5E3D;
     text-align: left;
+    box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2)
 }
 
 .instructions h4 {
-    font-family: monospace;
+    font-family: 'Minecraftia', monospace;
     font-size: 20px;
-    color: rgb(251, 92, 92);
+    color: #FF6347;
     margin-top: 0;
     margin-bottom: 10px;
     text-align: center;
-    border-bottom: 2px dashed rgb(11, 114, 173);
+    border-bottom: 2px solid #7E5E3D;
     padding-bottom: 5px;
 }
 
 .instructions ol {
-    font-family: monospace;
-    padding-left: 20px;
+    font-family: 'Minecraftia', monospace;
+    padding-left: 25px;
     margin: 0;
 }
 
 .instructions li {
-   margin-bottom: 5px;
+   margin-bottom: 8px;
    font-size: 15px;
-   color: rgb(251, 92, 92);
+   color: #333333;
 }
 
 form {
@@ -89,25 +77,31 @@ form {
 
 /* The CSS for the text input field of the container */
 textarea {
-    background-color: rgb(235, 248, 252);
     width: 90%;
-    min-width: 60ch;
-    max-width: 65ch;
-    height: 120px;
+    height: 200px;
     padding: 12px 15px;
-    border: 2px solid #bdc3c7;
-    border-radius: 8px;
-    font-size: 16px;
+    font-size: 20px;
     font-family: monospace;
     align-self: center;
-    transition: border-color 0.2s;
+    transition: border-color 0.1s box-shadow 0.1s;
     resize: none;
+    background-color: #FFFDEA;
+    color: #2C2C2C;
+    caret-color: #3AA655;
+    border: 1px solid #7e615c;
+    box-shadow: inset 0 0 7px rgba(0, 0, 0, 0.2);
+}
+
+textarea::placeholder {
+    font-family: 'Minecraftia', monospace;
+    font-size: 14px;
+    color: rgb(22, 22, 73)
 }
 
 textarea:focus {
-    border-color: #3498db;
+    border-color: #3AA655;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    box-shadow: 0 0 10px rgba(58, 166, 85, 0.6), inset 0 0 4px rgba(0, 0, 0, 0.2);
 }
 
 /* The CSS for the font-selector part of the container */
@@ -115,8 +109,9 @@ textarea:focus {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 10px 0;
+    gap: 50px;
+    margin-top: 20px;
+    margin-bottom: 30px;
 }
 
 .font-selecter input[type="radio"] {
@@ -124,43 +119,106 @@ textarea:focus {
 }
 
 .font-selecter label {
-    background-color: #30a2aa;
-    color: white;
-    padding: 10px 15px;
-    font-size: 20px;
+    font-family: 'Minecraftia', monospace;
+    padding: 17px 40px 4px 40px;
+    line-height: 1.5;
+    color: #FFFAEE;
+    font-size: 22px;
     font-weight: 600;
-    border: none;
-    border-radius: 6px;
     cursor: pointer;
-    transition: background-color 0.2s, box-shadow 0.2s;
+    background-color: #3B72A1;
+    border: 2px solid #28547D;
+    transition: background-color 0.3s, box-shadow 0.1s, border-color 0.1s;
 }
 
 .font-selecter input[type="radio"]:checked + label {
-    background-color: #2ecc71;
-    box-shadow: 0 3px 9px rgba(4, 160, 69, 0.4);
-    transform: translateY(-2px);
+    background-color: #A0D0FF;
+    border-color: #5C91C9;
+    color: white;
+    box-shadow: none;
+    transform: translateY(-1px);
+    outline: 3px solid #5C91C9;
+    outline-offset: -3px;
 }
 
 .submit-btn {
-    background-color: #3da7ee;
-    color: white;
-    padding: 12px 25px;
-    font-size: 19px;
+    font-family: 'Minecraftia', monospace;
+    background-color: #F8D64E;
+    color: #142a72;
+    font-size: 23px;
     font-weight: 700;
-    border: none;
-    border-radius: 8px;
+    padding: 14px 80px 2px 80px;
+    border: 4px solid #B58D2D;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-    width: 200px;
     align-self: center;
+    transition: background-color 0.2s, transform 0.1s;
 }
 
 .submit-btn:hover {
-    background-color: #2980b9;
-    transform: scale(1.05);
+    background-color: #E6C542;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 .submit-btn:active {
-    transform: scale(0.90);
+    background-color: #B58D2D;
+    transform: translateY(2px);
     box-shadow: none;
+    border-bottom: 2px solid #7D5E1F;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        padding-left: 0;
+        font-size: 1.8em;
+        text-align: center;
+    }
+
+    @keyframes flow-bounce {
+        0% { transform: translate(0, -2px); }
+        50% { transform: translate(4px, -2px); }
+        100% { transform: translate(0, -2px); }
+    }
+
+    .animated-arrow {
+        margin: 0px 8px;
+    }
+
+    .arrow-dashes {
+        margin-left: 8px;
+        margin-right: -8px;
+    }
+
+    .instructions {
+        margin: 0 2% 20px 2%;
+        padding: 15px 15px;
+    }
+
+    textarea {
+        width: 95%;
+        max-width: 95%;
+        font-size: 16px;
+    }
+
+    .font-selecter {
+        gap: 22px;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    .font-selecter label {
+        padding: 12px 15px 4px 15px;
+        font-size: 15px;
+    }
+
+    .submit-btn {
+        font-size: 18px;
+        padding: 10px 30px 2px 30px;
+        margin-bottom: 20px;
+    }
 }
