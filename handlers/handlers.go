@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"ascii-art-web-stylize/ascii_art"
+	"ascii-art-web-dockerize/ascii_art"
 	"fmt"
 	"log"
 	"net/http"

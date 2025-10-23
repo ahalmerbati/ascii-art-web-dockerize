@@ -1,3 +1,3 @@
-module ascii-art-web-stylize
+module ascii-art-web-dockerize
 
 go 1.24.5

@@ -1,7 +1,7 @@
 package server
 
 import (
-	"ascii-art-web-stylize/handlers"
+	"ascii-art-web-dockerize/handlers"
 	"fmt"
 	"net/http"
 )

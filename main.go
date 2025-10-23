@@ -1,8 +1,8 @@
 package main
 
 import (
-	"ascii-art-web-stylize/ascii_art"
-	"ascii-art-web-stylize/server"
+	"ascii-art-web-dockerize/ascii_art"
+	"ascii-art-web-dockerize/server"
 	"log"
 	"os"
 )
