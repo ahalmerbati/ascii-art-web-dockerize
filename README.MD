@@ -15,14 +15,15 @@ The project hosts a Go-based web server that transforms user-inputted text into 
 7. Optional: If you want to generate more art, click on the "Generate Art" button and repeat steps 3-5.
 
 # Usage: How to run dockerfile?
-1. Run the command "docker build -t ascii-art-docker ." to build an image in this directory. (make sure you are in the right directory, which is /ascii-art-web-dockerize).
-2. Run the command "docker run -p 8080:8080 ascii-art-docker" to start a container
-3. Open your local browser on http://localhost:8080 after running the command.
-4. Select the font type you want from the three options: standard, thinkertoy or shadow.
-5. Type any text into the textarea field (Keep in mind there is a limit of 100 characters).
-6. Press the "Submit" button to generate your ASCII art.
-7. Optional: If you want to save your art to a txt file, click on the "Save" button.
-8. Optional: If you want to generate more art, click on the "Generate Art" button and repeat steps 4-6.
+1. Download and launch docker
+2. Run the command "docker build -t ascii-art-docker ." to build an image in this directory. (make sure you are in the right directory, which is /ascii-art-web-dockerize).
+3. Run the command "docker run -p 8080:8080 ascii-art-docker" to start a container
+4. Open your local browser on http://localhost:8080 after running the command.
+5. Select the font type you want from the three options: standard, thinkertoy or shadow.
+6. Type any text into the textarea field (Keep in mind there is a limit of 100 characters).
+7. Press the "Submit" button to generate your ASCII art.
+8. Optional: If you want to save your art to a txt file, click on the "Save" button.
+9. Optional: If you want to generate more art, click on the "Generate Art" button and repeat steps 5-7.
 
 # Implementation details: Algorithm
 Front-end:
