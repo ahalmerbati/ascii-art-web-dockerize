@@ -10,7 +10,7 @@ func StartServer() error {
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" || r.URL.Path == "" {
-			http.NotFound(w, r)
+			handlers.HandleError(w, http.StatusNotFound)
 			return
 		}
 		fs.ServeHTTP(w, r)

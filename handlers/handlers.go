@@ -11,12 +11,12 @@ import (
 
 func HomeHandler(w http.ResponseWriter, request *http.Request) {
 	if request.URL.Path != "/" {
-		handleError(w, http.StatusNotFound)
+		HandleError(w, http.StatusNotFound)
 		return
 	}
 
 	if request.Method != http.MethodGet {
-		handleError(w, http.StatusMethodNotAllowed)
+		HandleError(w, http.StatusMethodNotAllowed)
 		return
 	}
 	renderTemplate(w, "index.html", nil)
@@ -25,14 +25,14 @@ func HomeHandler(w http.ResponseWriter, request *http.Request) {
 func AsciiArtHandler(w http.ResponseWriter, request *http.Request) {
 	// If the request method is not POST then it will redirect the user back to the home page (HTTP status code 303)
 	if request.Method != http.MethodPost {
-		handleError(w, http.StatusMethodNotAllowed)
+		HandleError(w, http.StatusMethodNotAllowed)
 		return
 	}
 
 	err := request.ParseForm()
 	// If the ParseForm() resulted in an error like a network issue the server cannot process the request. (HTTP status code 400)
 	if err != nil {
-		handleError(w, http.StatusBadRequest)
+		HandleError(w, http.StatusBadRequest)
 		return
 	}
 
@@ -45,12 +45,12 @@ func AsciiArtHandler(w http.ResponseWriter, request *http.Request) {
 		errorMessage := err.Error()
 
 		if strings.Contains(errorMessage, "maximum limit of 100 characters") || strings.Contains(errorMessage, "invalid character") {
-			handleError(w, http.StatusBadRequest)
+			HandleError(w, http.StatusBadRequest)
 			return
 		}
 
 		log.Printf("Internal error processing ASCII art. (Font: %s): %v", font, err)
-		handleError(w, http.StatusInternalServerError)
+		HandleError(w, http.StatusInternalServerError)
 		return
 	}
 
@@ -65,13 +65,13 @@ func AsciiArtHandler(w http.ResponseWriter, request *http.Request) {
 
 func SaveHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		handleError(w, http.StatusMethodNotAllowed)
+		HandleError(w, http.StatusMethodNotAllowed)
 		return
 	}
 
 	err := r.ParseForm()
 	if err != nil {
-		handleError(w, http.StatusBadRequest)
+		HandleError(w, http.StatusBadRequest)
 		return
 	}
 
@@ -93,13 +93,13 @@ func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
 	if err != nil {
 		log.Printf("Error parsing template %s: %v", tmpl, err)
 		// This is when a generic error occured on the server during the execution of the request. (HTTP status code 500)
-		handleError(w, http.StatusInternalServerError)
+		HandleError(w, http.StatusInternalServerError)
 		return
 	}
 	t.Execute(w, data)
 }
 
-func handleError(w http.ResponseWriter, code int) {
+func HandleError(w http.ResponseWriter, code int) {
 	statusText := http.StatusText(code)
 	w.WriteHeader(code)
 
