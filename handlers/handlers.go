@@ -78,14 +78,23 @@ func SaveHandler(w http.ResponseWriter, r *http.Request) {
 	font := r.FormValue("font-choice")
 	ascii := r.FormValue("ascii-art")
 
-	// Sets headers to trigger a download
+	fileContent := []byte(ascii)
+	contentLength := len(fileContent)
+
 	filename := fmt.Sprintf("ascii_art_output_%s.txt", font)
+
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s\"", filename))
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Header().Set("Content-Length", fmt.Sprintf("%d", contentLength))
+	w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
 
-	// Writes file contents directly to response
-	fileContent := ascii
-	w.Write([]byte(fileContent))
+	
+	_, writeErr := w.Write(fileContent)
+	if writeErr != nil {
+		log.Printf("Error writing file content: %v", writeErr)
+		HandleError(w, http.StatusInternalServerError)
+		return
+	}
 }
 
 func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
